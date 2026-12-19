@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casey The Hair Hustler | Casey Arendse Hair</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Sora (primary), Playfair Display (italic accent), Great Vibes (signature) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sora', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        signature: ['Great Vibes', 'cursive'],
+                    },
+                    colors: {
+                        blush: {
+                            50: '#fff5f7',
+                            100: '#ffe4ea',
+                            200: '#f8d0d8',
+                            300: '#f0b6c2', // Matches attached logo blush-pink
+                            400: '#e594a6',
+                            500: '#d47088',
+                            600: '#b84f69',
+                        },
+                        obsidian: {
+                            900: '#0a0a0a',
+                            800: '#141414',
+                            700: '#1f1f1f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom glassmorphism & subtle aesthetics */
+        body {
+            font-family: 'Sora', sans-serif;
+            background-color: #0a0a0a;
+            color: #f8f8f8;
+            overflow-x: hidden;
+        }
+
+        .glass-dark {
+            background: rgba(20, 20, 20, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(240, 182, 194, 0.16);
+        }
+
+        .glass-light {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(240, 182, 194, 0.45);
+        }
+
+        .text-gradient-blush {
+            background: linear-gradient(135deg, #ffffff 0%, #f0b6c2 60%, #e594a6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .ambient-blob {
+            filter: blur(90px);
+            opacity: 0.28;
+            pointer-events: none;
+        }
+
+        /* Elegant scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f0b6c2;
+        }
+
+        /* Smooth gallery hover */
+        .gallery-slot:hover .gallery-overlay {
+            opacity: 1;
+        }
+        .gallery-slot:hover .gallery-icon {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blush-300 selection:text-obsidian-900">
+
+    <!-- ==================== HEADER / NAVIGATION ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-4 sm:px-6 lg:px-8 pt-4">
+        <nav class="max-w-6xl mx-auto glass-dark rounded-full px-5 py-2.5 flex items-center justify-between shadow-2xl">
+            
+            <!-- Brand Logo (Recreated SVG matching attached Casey Arendse Hair logo) -->
+            <a href="#home" class="flex items-center gap-3 group" aria-label="Casey Arendse Hair Home">
+                <div class="w-10 h-10 flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 120 120" class="w-full h-full transition-transform duration-300 group-hover:scale-105">
+                        <!-- Top brush arc -->
+                        <path d="M 22 46 A 42 42 0 0 1 98 46" fill="none" stroke="#f0b6c2" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+                        <path d="M 26 42 A 39 39 0 0 1 94 42" fill="none" stroke="#f0b6c2" stroke-width="0.9" stroke-linecap="round" opacity="0.5"/>
+                        <!-- Bottom brush arc -->
+                        <path d="M 22 74 A 42 42 0 0 0 98 74" fill="none" stroke="#f0b6c2" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M 25 77 A 40 40 0 0 0 95 77" fill="none" stroke="#f0b6c2" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+                        <!-- Script Name -->
+                        <text x="60" y="61" text-anchor="middle" fill="#f0b6c2" font-family="'Great Vibes', cursive" font-size="22">Casey Arendse</text>
+                        <!-- Subtitle -->
+                        <text x="60" y="75" text-anchor="middle" fill="#f0b6c2" font-family="'Sora', sans-serif" font-size="6.5" letter-spacing="3.5" font-weight="300">HAIR</text>
+                    </svg>
+                </div>
+                <div class="hidden sm:flex flex-col leading-tight">
+                    <span class="text-xs font-medium tracking-wider text-white uppercase">Casey</span>
+                    <span class="text-[10px] font-light tracking-[0.2em] text-blush-300 italic font-serif">The Hair Hustler</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <div class="hidden md:flex items-center gap-7 text-xs font-light tracking-wide text-neutral-300">
+                <a href="#about" class="hover:text-blush-300 transition-colors">About Me</a>
+                <a href="#services" class="hover:text-blush-300 transition-colors">Services & Pricing</a>
+                <a href="#gallery" class="hover:text-blush-300 transition-colors">Gallery</a>
+                <a href="#contact" class="hover:text-blush-300 transition-colors">Hours & Location</a>
+            </div>
+
+            <!-- Nav CTA + Mobile Menu Button -->
+            <div class="flex items-center gap-2.5">
+                <a href="https://wa.me/27782186436?text=Hi%20Casey!%20I'd%20love%20to%20book%20a%20hair%20appointment." target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 bg-blush-300 hover:bg-blush-200 text-obsidian-900 font-medium text-xs px-4 py-2 rounded-full transition-all duration-300 shadow-lg shadow-blush-300/15 hover:shadow-blush-300/30">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span>Book Now</span>
+                </a>
+
+                <button id="mobile-menu-btn" class="md:hidden w-9 h-9 rounded-full flex items-center justify-center text-blush-300 hover:bg-white/10 transition-colors" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars text-sm"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden max-w-6xl mx-auto mt-2 glass-dark rounded-3xl p-5 shadow-2xl border border-blush-300/20">
+            <div class="flex flex-col gap-4 text-center text-sm font-light text-neutral-200">
+                <a href="#about" class="mobile-link py-1 hover:text-blush-300 transition-colors">About Me</a>
+                <a href="#services" class="mobile-link py-1 hover:text-blush-300 transition-colors">Services & Pricing</a>
+                <a href="#gallery" class="mobile-link py-1 hover:text-blush-300 transition-colors">Gallery</a>
+                <a href="#contact" class="mobile-link py-1 hover:text-blush-300 transition-colors">Hours & Location</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative min-h-[75vh] flex items-center justify-center pt-28 pb-16 px-4 sm:px-6 overflow-hidden">
+        <!-- Ambient background glows -->
+        <div class="ambient-blob absolute -top-20 -left-20 w-96 h-96 bg-blush-400 rounded-full"></div>
+        <div class="ambient-blob absolute bottom-10 -right-20 w-[28rem] h-[28rem] bg-blush-300 rounded-full"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-dark text-[10px] tracking-[0.18em] uppercase text-blush-200 mb-5">
+                <span class="w-1.5 h-1.5 rounded-full bg-blush-300 animate-pulse"></span>
+                Kraaifontein, Cape Town
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-light tracking-tight leading-snug mb-5 text-white">
+                Casey <span class="font-serif italic text-blush-300 font-normal">The Hair Hustler</span>
+            </h1>
+
+            <p class="max-w-xl mx-auto text-sm sm:text-base font-light text-neutral-300 leading-relaxed mb-9">
+                Experience hair that makes you feel effortlessly beautiful. At Casey The Hair Hustler, every appointment is an opportunity to refresh your look, express your individuality, and bring your hair goals to life. From beautifully crafted styles to radiant colour and personalised hair care, every detail is designed around you. Because great hair isn’t just about how you look, it’s about how you feel.
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <a href="https://wa.me/27782186436?text=Hi%20Casey!%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-blush-300 hover:bg-blush-200 text-obsidian-900 font-medium text-xs px-6 py-2.5 rounded-full transition-all duration-300 shadow-lg shadow-blush-300/20 hover:-translate-y-0.5">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span>Book on WhatsApp · 078 218 6436</span>
+                </a>
+                <a href="#services"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 glass-dark hover:bg-white/10 text-white font-light text-xs px-6 py-2.5 rounded-full transition-all duration-300">
+                    <span>View Services & Pricing</span>
+                    <i class="fa-solid fa-arrow-down text-[10px] text-blush-300"></i>
+                </a>
+            </div>
+
+            <!-- Hero Social Buttons -->
+            <div class="flex items-center justify-center gap-3 mt-5">
+                <a href="https://www.instagram.com/thehairhustler_caseyk?lqvp=Yjl3NGNnejB1azA4" target="_blank" rel="noopener noreferrer"
+                   class="w-9 h-9 rounded-full glass-dark hover:bg-blush-300 hover:text-obsidian-900 text-blush-200 flex items-center justify-center transition-all duration-300" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram text-sm"></i>
+                </a>
+                <a href="https://www.facebook.com/casey.arendse" target="_blank" rel="noopener noreferrer"
+                   class="w-9 h-9 rounded-full glass-dark hover:bg-blush-300 hover:text-obsidian-900 text-blush-200 flex items-center justify-center transition-all duration-300" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f text-sm"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT ME SECTION (CLEAN WHITE) ==================== -->
+    <section id="about" class="bg-white text-obsidian-900 py-24 sm:py-28 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <!-- Subtle blush accent glow -->
+        <div class="absolute -top-24 right-0 w-72 h-72 bg-blush-100 rounded-full blur-3xl opacity-70 pointer-events-none"></div>
+        <div class="absolute -bottom-24 left-0 w-72 h-72 bg-blush-50 rounded-full blur-3xl opacity-90 pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-center">
+                
+                <!-- Large Photo Placeholder for Casey -->
+                <div class="md:col-span-5">
+                    <div class="relative group">
+                        <!-- Decorative Offset Blush Border -->
+                        <div class="absolute -inset-3 rounded-[2rem] border border-blush-200 bg-blush-50/60 -rotate-2 transition-transform duration-500 group-hover:rotate-0"></div>
+                        
+                        <!-- Main Image Container (Easy to replace src or click to preview) -->
+                        <label for="about-photo-upload" class="relative block aspect-[4/5] w-full rounded-[1.75rem] overflow-hidden bg-blush-50 border border-blush-200/80 shadow-lg cursor-pointer">
+                            <img id="about-photo-preview" src="https://i.imgur.com/3RSQ1ZO.jpeg" referrerpolicy="no-referrer" alt="Casey Arendse - Hairstylist" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x750/fff5f7/e594a6?text=Casey+Arendse';">
+                            
+                            <!-- Placeholder UI shown until photo is uploaded/set -->
+                            <div id="about-photo-placeholder" class="hidden w-full h-full flex flex-col items-center justify-center text-center p-8 transition-colors group-hover:bg-blush-100/50">
+                                <div class="w-16 h-16 rounded-full bg-white shadow-sm flex items-center justify-center text-blush-400 mb-4 border border-blush-200/60">
+                                    <i class="fa-solid fa-camera text-xl"></i>
+                                </div>
+                                <p class="text-sm font-medium text-obsidian-900 mb-1">Upload Casey's Photo</p>
+                                <p class="text-xs font-light text-neutral-500 max-w-[200px]">Click to preview a portrait here, or replace in code.</p>
+                            </div>
+                        </label>
+                        <input id="about-photo-upload" type="file" accept="image/*" class="hidden">
+                    </div>
+                </div>
+
+                <!-- Warm Personal Introduction -->
+                <div class="md:col-span-7 flex flex-col justify-center">
+                    <span class="text-[11px] uppercase tracking-[0.25em] text-blush-500 font-medium mb-3">The Stylist Behind The Chair</span>
+                    
+                    <h2 class="text-2xl sm:text-3xl font-light text-obsidian-900 mb-6 tracking-tight">
+                        A Little <span class="font-serif italic text-blush-500">About Me</span>
+                    </h2>
+
+                    <div class="space-y-4 text-sm font-light text-neutral-600 leading-relaxed">
+                        <p>
+                            Welcome to my studio! Hairstyling has always been so much more than a career to me—it is my creative passion and the way I help women step into their true confidence. There is nothing quite like the feeling when you look in the mirror and truly fall in love with your hair.
+                        </p>
+                        <p>
+                            At <span class="font-medium text-obsidian-900">Casey Arendse Hair</span>, every appointment is personal. I take the time to understand your lifestyle, hair health, and vision so we can create a look that enhances your natural beauty and feels effortlessly <span class="italic font-serif text-blush-600">you</span>.
+                        </p>
+                    </div>
+
+                    <!-- Inspirational Quote -->
+                    <blockquote class="my-7 pl-5 border-l-2 border-blush-300">
+                        <p class="font-serif italic text-base sm:text-lg text-obsidian-800 leading-relaxed">
+                            “Beauty begins the moment you decide to be yourself.”
+                        </p>
+                    </blockquote>
+
+                    <!-- Small Signature -->
+                    <div class="pt-2">
+                        <span class="font-signature text-3xl sm:text-4xl text-blush-500 block leading-none">Casey Arendse</span>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-neutral-400 mt-1 block">Founder & Lead Stylist</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SERVICES & PRICING SECTION ==================== -->
+    <section id="services" class="relative pt-10 pb-24 sm:pt-12 sm:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <!-- Ambient accents -->
+        <div class="ambient-blob absolute top-20 left-1/4 w-80 h-80 bg-blush-400 rounded-full"></div>
+        <div class="ambient-blob absolute bottom-10 right-1/4 w-72 h-72 bg-blush-300 rounded-full"></div>
+
+        <div class="max-w-5xl mx-auto relative z-10">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+                <span class="text-[11px] uppercase tracking-[0.25em] text-blush-300 font-medium block mb-3">Menu & Investment</span>
+                <h2 class="text-2xl sm:text-4xl font-light text-white tracking-tight mb-3">
+                    Services & <span class="font-serif italic text-blush-300">Pricing</span>
+                </h2>
+                <p class="text-xs sm:text-sm font-light text-neutral-400">
+                    Transparent pricing tailored to hair length, thickness, and bespoke colour artistry.
+                </p>
+            </div>
+
+            <!-- 1. HAIR SERVICES TABLE -->
+            <div class="bg-white text-obsidian-900 rounded-3xl p-5 sm:p-8 mb-8 shadow-2xl border border-blush-200/80">
+                <div class="flex items-center justify-between flex-wrap gap-3 mb-6 pb-4 border-b border-blush-100">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-medium tracking-[0.18em] uppercase text-obsidian-900">Hair Services</h3>
+                        <p class="text-xs font-light text-blush-500 italic font-serif mt-0.5">Select your length guide: Small, Medium, Large & Extra Large</p>
+                    </div>
+                    <span class="text-[10px] uppercase tracking-widest px-3 py-1 rounded-full bg-blush-50 text-blush-600 border border-blush-200">S · M · L · XL</span>
+                </div>
+
+                <!-- Responsive Table Wrapper -->
+                <div class="w-full">
+                    <table class="w-full table-fixed text-left border-collapse">
+                        <thead>
+                            <tr class="text-[10px] sm:text-[11px] uppercase tracking-wider sm:tracking-[0.18em] text-blush-500 border-b border-blush-100">
+                                <th class="pb-3 sm:pb-3.5 font-medium w-[38%] sm:w-auto pr-1">Service</th>
+                                <th class="pb-3 sm:pb-3.5 text-center font-medium w-[15.5%] sm:w-24">S</th>
+                                <th class="pb-3 sm:pb-3.5 text-center font-medium w-[15.5%] sm:w-24">M</th>
+                                <th class="pb-3 sm:pb-3.5 text-center font-medium w-[15.5%] sm:w-24">L</th>
+                                <th class="pb-3 sm:pb-3.5 text-center font-medium w-[15.5%] sm:w-24">XL</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-blush-50 text-[11px] sm:text-sm font-light">
+                            <tr class="hover:bg-blush-50/50 transition-colors">
+                                <td class="py-3 sm:py-4 pr-1 text-obsidian-900 font-normal leading-tight">Wash and Blowout</td>
+                                <td class="py-3 sm:py-4 text-center text-neutral-600">R180</td>
+                                <td class="py-3 sm:py-4 text-center text-neutral-600">R240</td>
+                                <td class="py-3 sm:py-4 text-center text-neutral-600">R280</td>
+                                <td class="py-3 sm:py-4 text-center text-blush-600 font-medium">R350</td>
+                            </tr>
+                            <tr class="hover:bg-blush-50/50 transition-colors">
+                                <td class="py-3 sm:py-4 pr-1 text-obsidian-900 font-normal leading-tight">Styling Curls</td>
+                                <td class="py-3 sm:py-4 text-center text-neutral-600">R100</td>
+                                <td class="py-3 sm:py-4 text-center text-neutral-600">R140</td>
+                                <td class="py-3 sm:py-4 text-center text-neutral-600">R160</td>
+                                <td class="py-3 sm:py-4 text-center text-blush-600 font-medium">R220</td>
+                            </tr>
+                            <tr class="hover:bg-blush-50/50 transition-colors">
+                                <td class="py-3 sm:py-4 pr-1 text-obsidian-900 font-normal leading-tight">Woman’s Cutting</td>
+                                <td class="py-3 sm:py-4 text-center text-neutral-600">R150</td>
+                                <td class="py-3 sm:py-4 text-center text-neutral-600">R150</td>
+                                <td class="py-3 sm:py-4 text-center text-neutral-600">R250</td>
+                                <td class="py-3 sm:py-4 text-center text-blush-600 font-medium">R250</td>
+                            </tr>
+                            <tr class="hover:bg-blush-50/50 transition-colors">
+                                <td class="py-3 sm:py-4 pr-1 text-obsidian-900 font-normal leading-tight">Brazilian</td>
+                                <td class="py-3 sm:py-4 text-center text-neutral-600">R550</td>
+                                <td class="py-3 sm:py-4 text-center text-neutral-600">R700</td>
+                                <td class="py-3 sm:py-4 text-center text-neutral-600">R850</td>
+                                <td class="py-3 sm:py-4 text-center text-blush-600 font-medium">R1,200</td>
+                            </tr>
+                            <tr class="hover:bg-blush-50/50 transition-colors">
+                                <td class="py-3 sm:py-4 pr-1 text-obsidian-900 font-normal leading-tight">Botox</td>
+                                <td class="py-3 sm:py-4 text-center text-neutral-600">R550</td>
+                                <td class="py-3 sm:py-4 text-center text-neutral-600">R700</td>
+                                <td class="py-3 sm:py-4 text-center text-neutral-600">R850</td>
+                                <td class="py-3 sm:py-4 text-center text-blush-600 font-medium">R1,200</td>
+                            </tr>
+                            <tr class="hover:bg-blush-50/50 transition-colors">
+                                <td class="py-3 sm:py-4 pr-1 text-obsidian-900 font-normal leading-tight">Upstyles</td>
+                                <td class="py-3 sm:py-4 text-center text-neutral-600">R400</td>
+                                <td class="py-3 sm:py-4 text-center text-neutral-600">R450</td>
+                                <td class="py-3 sm:py-4 text-center text-neutral-600">R550</td>
+                                <td class="py-3 sm:py-4 text-center text-blush-600 font-medium">R650</td>
+                            </tr>
+                            <tr class="hover:bg-blush-50/50 transition-colors">
+                                <td class="py-3 sm:py-4 pr-1 text-obsidian-900 font-normal leading-tight">Trim</td>
+                                <td class="py-3 sm:py-4 text-center text-neutral-600">R100</td>
+                                <td class="py-3 sm:py-4 text-center text-neutral-600">R100</td>
+                                <td class="py-3 sm:py-4 text-center text-neutral-600">R100</td>
+                                <td class="py-3 sm:py-4 text-center text-blush-600 font-medium">R100</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 2. COLOUR SERVICES GRID -->
+            <div class="bg-white text-obsidian-900 rounded-3xl p-5 sm:p-8 shadow-2xl border border-blush-200/80">
+                <div class="flex items-center justify-between flex-wrap gap-3 mb-6 pb-4 border-b border-blush-100">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-medium tracking-[0.18em] uppercase text-obsidian-900">Colour Services</h3>
+                        <p class="text-xs font-light text-blush-500 italic font-serif mt-0.5">Custom blended shades & restorative treatments</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-4 text-xs sm:text-sm">
+                    <div class="flex items-center justify-between py-3 border-b border-blush-100 hover:border-blush-300 transition-colors">
+                        <span class="text-obsidian-900 font-normal">Single Process Color</span>
+                        <span class="text-blush-600 font-medium">From R600</span>
+                    </div>
+                    <div class="flex items-center justify-between py-3 border-b border-blush-100 hover:border-blush-300 transition-colors">
+                        <span class="text-obsidian-900 font-normal">Partial Highlights</span>
+                        <span class="text-blush-600 font-medium">From R650</span>
+                    </div>
+                    <div class="flex items-center justify-between py-3 border-b border-blush-100 hover:border-blush-300 transition-colors">
+                        <span class="text-obsidian-900 font-normal">Full Highlights</span>
+                        <span class="text-blush-600 font-medium">From R800</span>
+                    </div>
+                    <div class="flex items-center justify-between py-3 border-b border-blush-100 hover:border-blush-300 transition-colors">
+                        <span class="text-obsidian-900 font-normal">Hot Towel Treatment</span>
+                        <span class="text-blush-600 font-medium">From R150</span>
+                    </div>
+                    <div class="flex items-center justify-between py-3 border-b border-blush-100 hover:border-blush-300 transition-colors">
+                        <span class="text-obsidian-900 font-normal">Balayage</span>
+                        <span class="text-blush-600 font-medium">From R1,200</span>
+                    </div>
+                    <div class="flex items-center justify-between py-3 border-b border-blush-100 hover:border-blush-300 transition-colors">
+                        <span class="text-obsidian-900 font-normal">Consultation</span>
+                        <span class="text-blush-600 font-medium">From R250</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing Disclaimer Note -->
+            <p class="text-center text-xs sm:text-sm font-serif italic text-blush-200/90 mt-8">
+                “Pricing may vary depending on what is needed for each service.”
+            </p>
+
+            <!-- Prominent WhatsApp Booking CTA -->
+            <div class="text-center mt-10">
+                <a href="https://wa.me/27782186436?text=Hi%20Casey!%20I%20checked%20your%20Services%20%26%20Pricing%20and%20would%20love%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-3 bg-blush-300 hover:bg-blush-200 text-obsidian-900 font-medium text-xs sm:text-sm px-9 py-4 rounded-full transition-all duration-300 shadow-2xl shadow-blush-300/20 hover:-translate-y-0.5">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Book Your Appointment · 078 218 6436</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GALLERY SECTION (10 OPEN SLOTS, 2 PER ROW) ==================== -->
+    <section id="gallery" class="bg-white text-obsidian-900 py-24 sm:py-28 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto">
+            
+            <div class="text-center max-w-xl mx-auto mb-14">
+                <span class="text-[11px] uppercase tracking-[0.25em] text-blush-500 font-medium block mb-3">Our Portfolio</span>
+                <h2 class="text-2xl sm:text-4xl font-light text-obsidian-900 tracking-tight mb-3">
+                    Client <span class="font-serif italic text-blush-500">Transformations</span>
+                </h2>
+                <p class="text-xs sm:text-sm font-light text-neutral-500">
+                    A curated look at our latest cuts, colour artistry, and signature styles.
+                </p>
+            </div>
+
+            <!-- 2 Columns Grid on all screens -> 5 rows = 10 open slots -->
+            <div id="gallery-grid" class="grid grid-cols-2 gap-4 sm:gap-6">
+                <!-- Slots generated cleanly by JS for interactive upload preview -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== WORKING HOURS SECTION ==================== -->
+    <section id="hours" class="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <div class="ambient-blob absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-blush-300 rounded-full"></div>
+
+        <div class="max-w-2xl mx-auto relative z-10 text-center">
+            <span class="text-[11px] uppercase tracking-[0.25em] text-blush-300 font-medium block mb-3">Plan Your Visit</span>
+            <h2 class="text-2xl sm:text-4xl font-light text-white tracking-tight mb-8">
+                Working <span class="font-serif italic text-blush-300">Hours</span>
+            </h2>
+
+            <div class="bg-white text-obsidian-900 rounded-3xl p-7 sm:p-10 shadow-2xl border border-blush-200/80">
+                <div class="w-12 h-12 rounded-full bg-blush-50 text-blush-500 border border-blush-200/60 flex items-center justify-center mx-auto mb-6">
+                    <i class="fa-regular fa-clock text-lg"></i>
+                </div>
+                <ul class="text-sm sm:text-base font-light text-neutral-600 space-y-4 max-w-sm mx-auto">
+                    <li class="flex items-center justify-between pb-3 border-b border-blush-100">
+                        <span>Monday</span>
+                        <span class="text-obsidian-900 font-medium">8:00 – 18:00</span>
+                    </li>
+                    <li class="flex items-center justify-between pb-3 border-b border-blush-100">
+                        <span>Tuesday</span>
+                        <span class="text-obsidian-900 font-medium">8:00 – 18:00</span>
+                    </li>
+                    <li class="flex items-center justify-between pb-3 border-b border-blush-100">
+                        <span>Wednesday</span>
+                        <span class="text-obsidian-900 font-medium">8:00 – 18:00</span>
+                    </li>
+                    <li class="flex items-center justify-between pb-3 border-b border-blush-100">
+                        <span>Thursday</span>
+                        <span class="text-obsidian-900 font-medium">8:00 – 18:00</span>
+                    </li>
+                    <li class="flex items-center justify-between pb-3 border-b border-blush-100">
+                        <span>Friday</span>
+                        <span class="text-obsidian-900 font-medium">8:00 – 18:00</span>
+                    </li>
+                    <li class="flex items-center justify-between pb-3 border-b border-blush-100">
+                        <span>Saturday</span>
+                        <span class="text-obsidian-900 font-medium">7:00 – 14:00</span>
+                    </li>
+                    <li class="flex items-center justify-between">
+                        <span>Sunday</span>
+                        <span class="text-blush-500 italic font-serif font-medium">Closed</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FAQ SECTION ==================== -->
+    <section id="faq" class="bg-white text-obsidian-900 py-20 sm:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <!-- Subtle blush accent glow -->
+        <div class="absolute -top-24 left-0 w-72 h-72 bg-blush-50 rounded-full blur-3xl opacity-90 pointer-events-none"></div>
+        <div class="absolute -bottom-24 right-0 w-72 h-72 bg-blush-100 rounded-full blur-3xl opacity-70 pointer-events-none"></div>
+
+        <div class="max-w-3xl mx-auto relative z-10">
+            <div class="text-center max-w-xl mx-auto mb-12">
+                <span class="text-[11px] uppercase tracking-[0.25em] text-blush-500 font-medium block mb-3">Good to Know</span>
+                <h2 class="text-2xl sm:text-4xl font-light text-obsidian-900 tracking-tight mb-3">
+                    Frequently Asked <span class="font-serif italic text-blush-500">Questions</span>
+                </h2>
+                <p class="text-xs sm:text-sm font-light text-neutral-500">
+                    Everything you need to know before your appointment at Casey Arendse Hair.
+                </p>
+            </div>
+
+            <div class="space-y-3" id="faq-accordion">
+                <!-- FAQ 1 -->
+                <div class="faq-item rounded-2xl border border-blush-200/80 bg-white shadow-sm overflow-hidden transition-all duration-300">
+                    <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left focus:outline-none" aria-expanded="false">
+                        <span class="text-xs sm:text-sm font-medium text-obsidian-900">Do I need to pay before my appointment?</span>
+                        <span class="faq-icon w-7 h-7 rounded-full bg-blush-50 text-blush-500 border border-blush-200/60 flex items-center justify-center shrink-0 transition-transform duration-300">
+                            <i class="fa-solid fa-plus text-[10px]"></i>
+                        </span>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <p class="px-5 sm:px-6 pb-5 text-xs sm:text-sm font-light text-neutral-600 leading-relaxed">
+                            Yes. Full payment is required before your appointment to secure your booking. Your appointment will only be confirmed once payment has been received.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item rounded-2xl border border-blush-200/80 bg-white shadow-sm overflow-hidden transition-all duration-300">
+                    <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left focus:outline-none" aria-expanded="false">
+                        <span class="text-xs sm:text-sm font-medium text-obsidian-900">Do I need to book an appointment in advance?</span>
+                        <span class="faq-icon w-7 h-7 rounded-full bg-blush-50 text-blush-500 border border-blush-200/60 flex items-center justify-center shrink-0 transition-transform duration-300">
+                            <i class="fa-solid fa-plus text-[10px]"></i>
+                        </span>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <p class="px-5 sm:px-6 pb-5 text-xs sm:text-sm font-light text-neutral-600 leading-relaxed">
+                            Yes. We recommend booking in advance to secure your preferred date and time. Walk-ins are subject to availability.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item rounded-2xl border border-blush-200/80 bg-white shadow-sm overflow-hidden transition-all duration-300">
+                    <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left focus:outline-none" aria-expanded="false">
+                        <span class="text-xs sm:text-sm font-medium text-obsidian-900">Can I cancel or reschedule my appointment?</span>
+                        <span class="faq-icon w-7 h-7 rounded-full bg-blush-50 text-blush-500 border border-blush-200/60 flex items-center justify-center shrink-0 transition-transform duration-300">
+                            <i class="fa-solid fa-plus text-[10px]"></i>
+                        </span>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <p class="px-5 sm:px-6 pb-5 text-xs sm:text-sm font-light text-neutral-600 leading-relaxed">
+                            Yes. If you need to cancel or reschedule, please notify us at least 24 hours in advance.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item rounded-2xl border border-blush-200/80 bg-white shadow-sm overflow-hidden transition-all duration-300">
+                    <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left focus:outline-none" aria-expanded="false">
+                        <span class="text-xs sm:text-sm font-medium text-obsidian-900">What happens if I arrive late?</span>
+                        <span class="faq-icon w-7 h-7 rounded-full bg-blush-50 text-blush-500 border border-blush-200/60 flex items-center justify-center shrink-0 transition-transform duration-300">
+                            <i class="fa-solid fa-plus text-[10px]"></i>
+                        </span>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <p class="px-5 sm:px-6 pb-5 text-xs sm:text-sm font-light text-neutral-600 leading-relaxed">
+                            Please arrive on time for your appointment. Late arrivals may affect your service time, and significantly late arrivals may require rescheduling.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="faq-item rounded-2xl border border-blush-200/80 bg-white shadow-sm overflow-hidden transition-all duration-300">
+                    <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left focus:outline-none" aria-expanded="false">
+                        <span class="text-xs sm:text-sm font-medium text-obsidian-900">How do I book an appointment?</span>
+                        <span class="faq-icon w-7 h-7 rounded-full bg-blush-50 text-blush-500 border border-blush-200/60 flex items-center justify-center shrink-0 transition-transform duration-300">
+                            <i class="fa-solid fa-plus text-[10px]"></i>
+                        </span>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <p class="px-5 sm:px-6 pb-5 text-xs sm:text-sm font-light text-neutral-600 leading-relaxed">
+                            You can book your appointment by contacting us directly via WhatsApp. We’ll assist you with available dates, times and service options.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer id="contact" class="border-t border-white/10 py-14 px-4 sm:px-6 text-center">
+        <div class="max-w-5xl mx-auto flex flex-col items-center gap-6">
+            <!-- Small Logo -->
+            <div class="w-16 h-16">
+                <svg viewBox="0 0 120 120" class="w-full h-full">
+                    <path d="M 22 46 A 42 42 0 0 1 98 46" fill="none" stroke="#f0b6c2" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+                    <path d="M 22 74 A 42 42 0 0 0 98 74" fill="none" stroke="#f0b6c2" stroke-width="2.8" stroke-linecap="round"/>
+                    <text x="60" y="61" text-anchor="middle" fill="#f0b6c2" font-family="'Great Vibes', cursive" font-size="22">Casey Arendse</text>
+                    <text x="60" y="75" text-anchor="middle" fill="#f0b6c2" font-family="'Sora', sans-serif" font-size="6.5" letter-spacing="3.5" font-weight="300">HAIR</text>
+                </svg>
+            </div>
+
+            <!-- Location & Connect Details -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 text-xs font-light text-neutral-300">
+                <div class="inline-flex items-center gap-2">
+                    <i class="fa-solid fa-location-dot text-blush-300"></i>
+                    <span>Windsor Park, Kraaifontein, Cape Town</span>
+                </div>
+                <span class="hidden sm:inline text-white/20">|</span>
+                <a href="https://wa.me/27782186436" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-blush-300 transition-colors">
+                    <i class="fa-brands fa-whatsapp text-blush-300 text-sm"></i>
+                    <span>078 218 6436</span>
+                </a>
+            </div>
+
+            <!-- Social Links -->
+            <div class="flex items-center gap-3">
+                <a href="https://www.instagram.com/thehairhustler_caseyk?lqvp=Yjl3NGNnejB1azA4" target="_blank" rel="noopener noreferrer"
+                   class="w-9 h-9 rounded-full bg-white/5 hover:bg-blush-300 hover:text-obsidian-900 text-blush-200 flex items-center justify-center transition-all duration-300" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram text-sm"></i>
+                </a>
+                <a href="https://www.facebook.com/casey.arendse" target="_blank" rel="noopener noreferrer"
+                   class="w-9 h-9 rounded-full bg-white/5 hover:bg-blush-300 hover:text-obsidian-900 text-blush-200 flex items-center justify-center transition-all duration-300" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f text-sm"></i>
+                </a>
+            </div>
+
+            <p class="text-[11px] font-light text-neutral-500 tracking-wider pt-2">
+                © 2026 Casey The Hair Hustler · Casey Arendse Hair. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== INTERACTIVE SCRIPTS ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 0. Hide header on scroll down, show on scroll up
+            const navbar = document.getElementById('navbar');
+            let lastScrollY = window.scrollY;
+
+            window.addEventListener('scroll', () => {
+                const currentScrollY = window.scrollY;
+                if (currentScrollY > 80 && currentScrollY > lastScrollY) {
+                    navbar.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                } else {
+                    navbar.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                }
+                lastScrollY = currentScrollY;
+            }, { passive: true });
+
+            // 1. Mobile Navigation Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 2. Interactive Photo Upload Preview for "About Me" Portrait
+            const aboutUpload = document.getElementById('about-photo-upload');
+            const aboutPreview = document.getElementById('about-photo-preview');
+            const aboutPlaceholder = document.getElementById('about-photo-placeholder');
+
+            aboutUpload.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        aboutPreview.src = event.target.result;
+                        aboutPreview.classList.remove('hidden');
+                        aboutPlaceholder.classList.add('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // 3. Generate 10 Gallery Slots (2 per row) with your images
+            const galleryGrid = document.getElementById('gallery-grid');
+            const galleryImages = [
+                'https://i.imgur.com/Eek2lON.jpeg',
+                'https://i.imgur.com/6s0bhsY.jpeg',
+                'https://i.imgur.com/7NjelEF.jpeg',
+                'https://i.imgur.com/0tkhD2q.jpeg',
+                'https://i.imgur.com/9SOFBlZ.jpeg',
+                'https://i.imgur.com/FcFtF3Q.jpeg',
+                'https://i.imgur.com/LtMmwXN.jpeg',
+                'https://i.imgur.com/dw9JvgH.jpeg',
+                'https://i.imgur.com/oxOF28K.jpeg',
+                'https://i.imgur.com/0iG30pg.jpeg'
+            ];
+
+            galleryImages.forEach((imgUrl, index) => {
+                const i = index + 1;
+                const slotWrapper = document.createElement('div');
+                slotWrapper.className = 'gallery-slot relative aspect-[4/5] rounded-2xl overflow-hidden bg-blush-50 border border-blush-200/70 transition-all duration-300 hover:shadow-xl hover:shadow-blush-200/30';
+
+                const inputId = `gallery-input-${i}`;
+                slotWrapper.innerHTML = `
+                    <label for="${inputId}" class="block w-full h-full cursor-pointer relative">
+                        <img id="gallery-img-${i}" src="${imgUrl}" referrerpolicy="no-referrer" alt="Gallery Look ${i}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/400x500/fff5f7/e594a6?text=Look+${i}';">
+                        <div class="gallery-overlay opacity-0 transition-opacity duration-300 absolute inset-0 bg-obsidian-900/25 flex items-center justify-center pointer-events-none">
+                            <span class="text-[10px] uppercase tracking-widest bg-white/90 text-obsidian-900 px-3 py-1 rounded-full">Replace</span>
+                        </div>
+                    </label>
+                    <input id="${inputId}" type="file" accept="image/*" class="hidden">
+                `;
+
+                galleryGrid.appendChild(slotWrapper);
+
+                // Bind file preview in case you want to swap a photo
+                const input = document.getElementById(inputId);
+                input.addEventListener('change', (e) => {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = (event) => {
+                            const img = document.getElementById(`gallery-img-${i}`);
+                            img.src = event.target.result;
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            });
+
+            // 4. FAQ Accordion Logic
+            const faqToggles = document.querySelectorAll('.faq-toggle');
+            faqToggles.forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    const item = toggle.closest('.faq-item');
+                    const content = item.querySelector('.faq-content');
+                    const icon = item.querySelector('.faq-icon');
+                    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+
+                    // Close all other items
+                    faqToggles.forEach(otherToggle => {
+                        if (otherToggle !== toggle) {
+                            const otherItem = otherToggle.closest('.faq-item');
+                            const otherContent = otherItem.querySelector('.faq-content');
+                            const otherIcon = otherItem.querySelector('.faq-icon');
+                            otherToggle.setAttribute('aria-expanded', 'false');
+                            otherContent.style.maxHeight = null;
+                            otherIcon.classList.remove('rotate-45', 'bg-blush-300', 'text-obsidian-900');
+                            otherIcon.classList.add('bg-blush-50', 'text-blush-500');
+                        }
+                    });
+
+                    // Toggle current item
+                    if (isOpen) {
+                        toggle.setAttribute('aria-expanded', 'false');
+                        content.style.maxHeight = null;
+                        icon.classList.remove('rotate-45', 'bg-blush-300', 'text-obsidian-900');
+                        icon.classList.add('bg-blush-50', 'text-blush-500');
+                    } else {
+                        toggle.setAttribute('aria-expanded', 'true');
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        icon.classList.add('rotate-45', 'bg-blush-300', 'text-obsidian-900');
+                        icon.classList.remove('bg-blush-50', 'text-blush-500');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
